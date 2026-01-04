@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  background:#f2f4f8;
+  padding:20px;
+}
+.container {
+  max-width:800px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+table {
+  width:100%;
+  border-collapse: collapse;
+  margin-top:10px;
+}
+table th, table td {
+  border:1px solid #ccc;
+  padding:8px;
+}
+h2 { margin-top:0; }
+button { padding:8px 12px; margin-top:10px; }
+#statusBox h3 {
+  padding:10px;
+  background:#e0ecff;
+  display:inline-block;
+  border-radius:6px;
+}

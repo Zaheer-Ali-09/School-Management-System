@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Student Portal — View Attendance</h2>
+    <label>Select Student:
+      <select id="studentSelect"></select>
+    </label>
+    <label>Date: <input type="date" id="date"></label>
+    <button id="view">View</button>
+    <div id="statusBox"></div>
+  </div>
+
+<script>
+const students = [
+  {id:1, name:"Ali Khan", class:"10-A"},
+  {id:2, name:"Aisha Bibi", class:"10-A"},
+  {id:3, name:"Bilal Ahmed", class:"10-A"}
+];
+
+function getStorage(){
+  return JSON.parse(localStorage.getItem('attendance') || '{}');
+}
+
+function loadStudents(){
+  const sel = document.getElementById('studentSelect');
+  sel.innerHTML = '';
+  students.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.text = `${s.name} (${s.class})`;
+    sel.appendChild(opt);
+  });
+}
+
+document.getElementById('view').addEventListener('click', ()=>{
+  const sid = document.getElementById('studentSelect').value;
+  const date = document.getElementById('date').value || new Date().toISOString().slice(0,10);
+  const att = getStorage()[date] || {};
+  const status = att[sid] || 'Not marked';
+  document.getElementById('statusBox').innerHTML = `<h3>${status.toUpperCase()}</h3>`;
+});
+
+loadStudents();
+</script>
+</body>
+</html>

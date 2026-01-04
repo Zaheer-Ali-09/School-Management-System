@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Teacher Portal — Mark Attendance</h2>
+    <label>Date: <input type="date" id="date"></label>
+    <button id="load">Load Students</button>
+    <form id="attForm">
+      <table id="tbl">
+        <thead><tr><th>#</th><th>Name</th><th>Class</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button type="submit">Save Attendance</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+
+<script>
+const students = [
+  {id:1, name:"Ali Khan", class:"10-A"},
+  {id:2, name:"Aisha Bibi", class:"10-A"},
+  {id:3, name:"Bilal Ahmed", class:"10-A"}
+];
+
+const tblBody = document.querySelector('#tbl tbody');
+const dateInput = document.getElementById('date');
+document.getElementById('load').addEventListener('click', loadStudents);
+
+function getStorage(){
+  return JSON.parse(localStorage.getItem('attendance') || '{}');
+}
+function saveStorage(data){
+  localStorage.setItem('attendance', JSON.stringify(data));
+}
+
+function loadStudents(){
+  const d = dateInput.value || new Date().toISOString().slice(0,10);
+  const att = getStorage()[d] || {};
+  tblBody.innerHTML = '';
+  students.forEach((s, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td>${s.name}</td>
+      <td>${s.class}</td>
+      <td>
+        <select data-id="${s.id}">
+          <option value="">--</option>
+          <option value="present" ${att[s.id]==='present'?'selected':''}>Present</option>
+          <option value="absent" ${att[s.id]==='absent'?'selected':''}>Absent</option>
+          <option value="leave" ${att[s.id]==='leave'?'selected':''}>Leave</option>
+        </select>
+      </td>`;
+    tblBody.appendChild(tr);
+  });
+}
+
+document.getElementById('attForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const d = dateInput.value || new Date().toISOString().slice(0,10);
+  const selects = document.querySelectorAll('select[data-id]');
+  const records = {};
+  selects.forEach(s => { records[s.dataset.id] = s.value || null; });
+  const data = getStorage();
+  data[d] = records;
+  saveStorage(data);
+  document.getElementById('msg').innerText = "Attendance saved!";
+});
+</script>
+</body>
+</html>
